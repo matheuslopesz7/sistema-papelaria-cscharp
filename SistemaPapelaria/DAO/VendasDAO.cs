@@ -17,7 +17,7 @@ namespace SistemaPapelaria.DAO
                 MySqlTransaction transacao = conn.BeginTransaction();
                 try
                 {
-                    // 1. Insere a venda e recupera o ID gerado
+                   
                     string sqlVenda = @"INSERT INTO Vendas (valor_total, id_cliente, id_usuario) 
                                         VALUES (@total, @cliente, @usuario); 
                                         SELECT LAST_INSERT_ID();";
@@ -28,7 +28,7 @@ namespace SistemaPapelaria.DAO
 
                     int idVendaGerado = Convert.ToInt32(cmdVenda.ExecuteScalar());
 
-                    // 2. Para cada item: grava em ItensVenda, baixa estoque e registra movimentação
+                    
                     foreach (var item in venda.Itens)
                     {
                         string sqlItem = @"INSERT INTO ItensVenda (id_venda, id_produto, quantidade, preco_unitario, subtotal) 
